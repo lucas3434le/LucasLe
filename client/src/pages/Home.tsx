@@ -125,7 +125,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="shrink-0 w-72">
+                  <div className="shrink-0 w-[27rem]">
                     <video
                       data-testid={`video-project-${project.id}`}
                       src={project.videoUrl}
