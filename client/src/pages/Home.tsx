@@ -8,9 +8,11 @@ const projects = [
     id: 1,
     title: "Project One",
     year: "2024",
-    tags: ["Design", "Development"],
-    description:
-      "This project covers the design and building process of a five bar linkage. By using inverse kinematics, it is possible to reach any point in the possible x-y field by a specific combination of angles of the stepper motors.",
+    tags: ["Design", "Development", "Precision"],
+    description: [
+      "This project covers the design and building process of a five bar linkage. By using inverse kinematics, it is possible to reach any point in a designated x-y field by giving the stepper motors a specific combination of angles.",
+      "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I understand that there is no way to achieve exactly the right tolerances and fittings just by looking at a Solidworks model, so I tested over and over again until I found the perfect smooth fittings. This took a long time, but the hardest part of the project was definitely the electronic connection. Even with the simpelest components and wiring I did not manage to get the microstepping right. The drivers i bought should be capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter alot and made the machine not precise at all. However, the most important objective for me was to implement the concept of inverse kinematics, which is furter explained below.",
+    ],
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
@@ -30,9 +32,7 @@ const projects = [
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
-      images: [
-        "https://picsum.photos/seed/proj2a/900/500",
-      ],
+      images: ["https://picsum.photos/seed/proj2a/900/500"],
     },
   },
   {
@@ -102,9 +102,13 @@ export default function Home() {
 
                 <div className="flex gap-10 mb-10 items-start">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm text-foreground leading-relaxed mb-4">
-                      {project.description}
-                    </p>
+                    <div className="text-sm text-foreground leading-relaxed mb-4 space-y-4">
+                      {Array.isArray(project.description)
+                        ? project.description.map((para, i) => (
+                            <p key={i}>{para}</p>
+                          ))
+                        : <p>{project.description}</p>}
+                    </div>
                     <div className="flex flex-wrap gap-4">
                       {project.tags.map((tag) => (
                         <span
@@ -174,7 +178,10 @@ export default function Home() {
         )}
 
         {activeTab === "about" && (
-          <div data-testid="section-about" className="px-8 py-20 max-w-xl space-y-10">
+          <div
+            data-testid="section-about"
+            className="px-8 py-20 max-w-xl space-y-10"
+          >
             <div>
               <h1 className="text-sm font-medium uppercase tracking-widest text-foreground mb-5">
                 Naam Achternaam
