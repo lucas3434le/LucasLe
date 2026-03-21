@@ -10,7 +10,7 @@ const projects = [
     year: "2024",
     tags: ["Design", "Development"],
     description:
-      "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+      "This project covers the design and building process of a five bar linkage. By using inverse kinematics, it is possible to reach any point in the possible x-y field by a specific combination of angles of the stepper motors.",
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
@@ -61,29 +61,21 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="px-8 pt-10 pb-6 flex items-end justify-between sticky top-0 bg-background z-10">
-        <span className="text-xs tracking-widest uppercase text-foreground/40 select-none">
+        <span className="text-xs tracking-widest uppercase text-foreground select-none">
           Portfolio
         </span>
         <nav className="flex gap-8">
           <button
             data-testid="tab-projects"
             onClick={() => setActiveTab("projects")}
-            className={`text-xs tracking-widest uppercase transition-opacity ${
-              activeTab === "projects"
-                ? "text-foreground opacity-100"
-                : "text-foreground opacity-35 hover:opacity-60"
-            }`}
+            className="text-xs tracking-widest uppercase text-foreground transition-all duration-200 ease-out hover:text-foreground/40 hover:scale-110 origin-center"
           >
             Projects
           </button>
           <button
             data-testid="tab-about"
             onClick={() => setActiveTab("about")}
-            className={`text-xs tracking-widest uppercase transition-opacity ${
-              activeTab === "about"
-                ? "text-foreground opacity-100"
-                : "text-foreground opacity-35 hover:opacity-60"
-            }`}
+            className="text-xs tracking-widest uppercase text-foreground transition-all duration-200 ease-out hover:text-foreground/40 hover:scale-110 origin-center"
           >
             About me
           </button>
@@ -100,24 +92,24 @@ export default function Home() {
                 className={`px-8 py-20 ${index < projects.length - 1 ? "border-b border-border" : ""}`}
               >
                 <div className="flex items-baseline justify-between gap-4 mb-6 max-w-2xl">
-                  <h2 className="text-sm font-medium uppercase tracking-widest text-foreground">
+                  <h2 className="text-sm font-medium uppercase tracking-widest text-foreground transition-colors duration-200 hover:text-foreground/40">
                     {project.title}
                   </h2>
-                  <span className="text-xs text-foreground/40 shrink-0 tracking-widest">
+                  <span className="text-xs text-foreground shrink-0 tracking-widest">
                     {project.year}
                   </span>
                 </div>
 
                 <div className="flex gap-10 mb-10 items-start">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm text-foreground/55 leading-relaxed mb-4">
+                    <p className="text-sm text-foreground leading-relaxed mb-4">
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-4">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs text-foreground/35 tracking-widest uppercase"
+                          className="text-xs text-foreground tracking-widest uppercase transition-colors duration-200 hover:text-foreground/40"
                         >
                           {tag}
                         </span>
@@ -144,7 +136,7 @@ export default function Home() {
                     onClick={() =>
                       setOpenCalc(openCalc === project.id ? null : project.id)
                     }
-                    className="flex items-center gap-3 text-xs tracking-widest uppercase text-foreground/50 hover:text-foreground transition-colors group"
+                    className="flex items-center gap-3 text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-foreground/40 group"
                   >
                     <span>Calculation and More</span>
                     <ChevronDown
@@ -159,7 +151,7 @@ export default function Home() {
                       data-testid={`calc-content-${project.id}`}
                       className="mt-8 border-t border-border pt-8"
                     >
-                      <p className="text-sm text-foreground/55 leading-relaxed mb-10 max-w-3xl">
+                      <p className="text-sm text-foreground leading-relaxed mb-10 max-w-3xl">
                         {project.calculation.text}
                       </p>
                       <div className="flex flex-col gap-6">
@@ -187,14 +179,14 @@ export default function Home() {
               <h1 className="text-sm font-medium uppercase tracking-widest text-foreground mb-5">
                 Naam Achternaam
               </h1>
-              <p className="text-sm text-foreground/60 leading-relaxed">
+              <p className="text-sm text-foreground leading-relaxed">
                 Een korte beschrijving van wie je bent en wat je doet. Je kunt
                 hier vertellen over je achtergrond, interesses en werkwijze.
               </p>
             </div>
 
             <div>
-              <p className="text-sm text-foreground/60 leading-relaxed">
+              <p className="text-sm text-foreground leading-relaxed">
                 Momenteel werk je aan projecten die te maken hebben met design,
                 technologie of andere vakgebieden. Je werkt graag samen met
                 gelijkgestemde mensen.
@@ -207,7 +199,7 @@ export default function Home() {
                   <a
                     href="mailto:mail@example.com"
                     data-testid="link-email"
-                    className="text-xs tracking-widest uppercase text-foreground/40 hover:text-foreground transition-colors"
+                    className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-foreground/40"
                   >
                     mail@example.com
                   </a>
@@ -216,7 +208,7 @@ export default function Home() {
                   <a
                     href="#"
                     data-testid="link-linkedin"
-                    className="text-xs tracking-widest uppercase text-foreground/40 hover:text-foreground transition-colors"
+                    className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-foreground/40"
                   >
                     LinkedIn
                   </a>
