@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 type Tab = "projects" | "about";
 
@@ -7,32 +8,60 @@ const projects = [
     id: 1,
     title: "Project One",
     year: "2024",
-    description: "A short description of what this project is about and what was built.",
     tags: ["Design", "Development"],
+    description:
+      "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    calculation: {
+      text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
+      images: [
+        "https://picsum.photos/seed/proj1a/900/500",
+        "https://picsum.photos/seed/proj1b/900/500",
+      ],
+    },
   },
   {
     id: 2,
     title: "Project Two",
     year: "2023",
-    description: "A short description of what this project is about and what was built.",
     tags: ["Research", "Strategy"],
+    description:
+      "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    calculation: {
+      text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
+      images: [
+        "https://picsum.photos/seed/proj2a/900/500",
+      ],
+    },
   },
   {
     id: 3,
     title: "Project Three",
-    year: "2023",
-    description: "A short description of what this project is about and what was built.",
+    year: "2022",
     tags: ["Development"],
+    description:
+      "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    calculation: {
+      text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
+      images: [
+        "https://picsum.photos/seed/proj3a/900/500",
+        "https://picsum.photos/seed/proj3b/900/500",
+        "https://picsum.photos/seed/proj3c/900/500",
+      ],
+    },
   },
 ];
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("projects");
+  const [openCalc, setOpenCalc] = useState<number | null>(null);
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="px-8 pt-10 pb-6 flex items-end justify-between">
-        <span className="text-sm tracking-widest uppercase text-foreground/50 select-none">
+      <header className="px-8 pt-10 pb-6 flex items-end justify-between sticky top-0 bg-background z-10">
+        <span className="text-xs tracking-widest uppercase text-foreground/40 select-none">
           Portfolio
         </span>
         <nav className="flex gap-8">
@@ -61,45 +90,99 @@ export default function Home() {
         </nav>
       </header>
 
-      <main className="flex-1 px-8 py-12 max-w-2xl">
+      <main className="flex-1">
         {activeTab === "projects" && (
           <div data-testid="section-projects">
-            <ul className="divide-y divide-border">
-              {projects.map((project) => (
-                <li
-                  key={project.id}
-                  data-testid={`project-item-${project.id}`}
-                  className="py-8 group cursor-pointer"
-                >
-                  <div className="flex items-baseline justify-between gap-4 mb-2">
-                    <h2 className="text-base font-medium text-foreground group-hover:opacity-60 transition-opacity uppercase tracking-wider">
-                      {project.title}
-                    </h2>
-                    <span className="text-sm text-foreground/40 shrink-0">{project.year}</span>
-                  </div>
-                  <p className="text-sm text-foreground/50 leading-relaxed mb-3">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs text-foreground/40 tracking-wide uppercase"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ul>
+            {projects.map((project, index) => (
+              <section
+                key={project.id}
+                data-testid={`project-item-${project.id}`}
+                className={`px-8 py-20 ${index < projects.length - 1 ? "border-b border-border" : ""}`}
+              >
+                <div className="flex items-baseline justify-between gap-4 mb-6 max-w-2xl">
+                  <h2 className="text-sm font-medium uppercase tracking-widest text-foreground">
+                    {project.title}
+                  </h2>
+                  <span className="text-xs text-foreground/40 shrink-0 tracking-widest">
+                    {project.year}
+                  </span>
+                </div>
+
+                <p className="text-sm text-foreground/55 leading-relaxed max-w-xl mb-3">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-4 mb-10">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs text-foreground/35 tracking-widest uppercase"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mb-10">
+                  <video
+                    data-testid={`video-project-${project.id}`}
+                    src={project.videoUrl}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full max-w-4xl object-cover"
+                    style={{ maxHeight: "520px" }}
+                  />
+                </div>
+
+                <div className="max-w-4xl">
+                  <button
+                    data-testid={`dropdown-calc-${project.id}`}
+                    onClick={() =>
+                      setOpenCalc(openCalc === project.id ? null : project.id)
+                    }
+                    className="flex items-center gap-3 text-xs tracking-widest uppercase text-foreground/50 hover:text-foreground transition-colors group"
+                  >
+                    <span>Calculation and More</span>
+                    <ChevronDown
+                      className={`w-3 h-3 transition-transform duration-300 ${
+                        openCalc === project.id ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {openCalc === project.id && (
+                    <div
+                      data-testid={`calc-content-${project.id}`}
+                      className="mt-8 border-t border-border pt-8"
+                    >
+                      <p className="text-sm text-foreground/55 leading-relaxed mb-10 max-w-3xl">
+                        {project.calculation.text}
+                      </p>
+                      <div className="flex flex-col gap-6">
+                        {project.calculation.images.map((src, i) => (
+                          <img
+                            key={i}
+                            data-testid={`calc-image-${project.id}-${i}`}
+                            src={src}
+                            alt={`${project.title} — afbeelding ${i + 1}`}
+                            className="w-full max-w-4xl object-cover"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </section>
+            ))}
           </div>
         )}
 
         {activeTab === "about" && (
-          <div data-testid="section-about" className="space-y-8">
+          <div data-testid="section-about" className="px-8 py-20 max-w-xl space-y-10">
             <div>
-              <h1 className="text-base font-medium text-foreground mb-4 uppercase tracking-wider">
+              <h1 className="text-sm font-medium uppercase tracking-widest text-foreground mb-5">
                 Naam Achternaam
               </h1>
               <p className="text-sm text-foreground/60 leading-relaxed">
@@ -117,12 +200,12 @@ export default function Home() {
             </div>
 
             <div className="pt-2">
-              <ul className="space-y-2">
+              <ul className="space-y-3">
                 <li>
                   <a
                     href="mailto:mail@example.com"
                     data-testid="link-email"
-                    className="text-sm text-foreground/50 hover:text-foreground transition-colors"
+                    className="text-xs tracking-widest uppercase text-foreground/40 hover:text-foreground transition-colors"
                   >
                     mail@example.com
                   </a>
@@ -131,7 +214,7 @@ export default function Home() {
                   <a
                     href="#"
                     data-testid="link-linkedin"
-                    className="text-sm text-foreground/50 hover:text-foreground transition-colors"
+                    className="text-xs tracking-widest uppercase text-foreground/40 hover:text-foreground transition-colors"
                   >
                     LinkedIn
                   </a>
