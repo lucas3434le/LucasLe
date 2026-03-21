@@ -68,14 +68,14 @@ export default function Home() {
           <button
             data-testid="tab-projects"
             onClick={() => setActiveTab("projects")}
-            className="text-xs tracking-widest uppercase text-foreground transition-all duration-200 ease-out hover:text-foreground/40 hover:scale-110 origin-center"
+            className="text-xs tracking-widest uppercase text-foreground transition-all duration-200 ease-out hover:text-[#7B2535] hover:scale-110 origin-center"
           >
             Projects
           </button>
           <button
             data-testid="tab-about"
             onClick={() => setActiveTab("about")}
-            className="text-xs tracking-widest uppercase text-foreground transition-all duration-200 ease-out hover:text-foreground/40 hover:scale-110 origin-center"
+            className="text-xs tracking-widest uppercase text-foreground transition-all duration-200 ease-out hover:text-[#7B2535] hover:scale-110 origin-center"
           >
             About me
           </button>
@@ -92,7 +92,7 @@ export default function Home() {
                 className={`px-8 py-20 ${index < projects.length - 1 ? "border-b border-border" : ""}`}
               >
                 <div className="flex items-baseline justify-between gap-4 mb-6 max-w-2xl">
-                  <h2 className="text-sm font-medium uppercase tracking-widest text-foreground transition-colors duration-200 hover:text-foreground/40">
+                  <h2 className="text-sm font-medium uppercase tracking-widest text-foreground transition-colors duration-200 hover:text-[#7B2535]">
                     {project.title}
                   </h2>
                   <span className="text-xs text-foreground shrink-0 tracking-widest">
@@ -109,7 +109,7 @@ export default function Home() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs text-foreground tracking-widest uppercase transition-colors duration-200 hover:text-foreground/40"
+                          className="text-xs text-foreground tracking-widest uppercase transition-colors duration-200 hover:text-[#7B2535]"
                         >
                           {tag}
                         </span>
@@ -136,7 +136,7 @@ export default function Home() {
                     onClick={() =>
                       setOpenCalc(openCalc === project.id ? null : project.id)
                     }
-                    className="flex items-center gap-3 text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-foreground/40 group"
+                    className="flex items-center gap-3 text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535] group"
                   >
                     <span>Calculation and More</span>
                     <ChevronDown
@@ -199,7 +199,7 @@ export default function Home() {
                   <a
                     href="mailto:mail@example.com"
                     data-testid="link-email"
-                    className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-foreground/40"
+                    className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535]"
                   >
                     mail@example.com
                   </a>
@@ -208,7 +208,7 @@ export default function Home() {
                   <a
                     href="#"
                     data-testid="link-linkedin"
-                    className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-foreground/40"
+                    className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535]"
                   >
                     LinkedIn
                   </a>
