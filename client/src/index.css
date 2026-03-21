@@ -8,12 +8,12 @@
   :root {
     --font-sans: 'Inter', sans-serif;
 
-    --background: 36 33% 94%;
+    --background: 36 30% 87%;
     --foreground: 0 0% 8%;
 
-    --card: 36 33% 94%;
+    --card: 36 30% 87%;
     --card-foreground: 0 0% 8%;
-    --card-border: 36 20% 85%;
+    --card-border: 36 20% 78%;
 
     --sidebar: 36 33% 94%;
     --sidebar-foreground: 0 0% 8%;
