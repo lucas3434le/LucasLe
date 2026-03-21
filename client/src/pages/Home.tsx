@@ -108,32 +108,34 @@ export default function Home() {
                   </span>
                 </div>
 
-                <p className="text-sm text-foreground/55 leading-relaxed max-w-xl mb-3">
-                  {project.description}
-                </p>
+                <div className="flex gap-10 mb-10 items-start">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-foreground/55 leading-relaxed mb-4">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-4">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs text-foreground/35 tracking-widest uppercase"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
-                <div className="flex flex-wrap gap-4 mb-10">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs text-foreground/35 tracking-widest uppercase"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mb-10">
-                  <video
-                    data-testid={`video-project-${project.id}`}
-                    src={project.videoUrl}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full max-w-4xl object-cover"
-                    style={{ maxHeight: "520px" }}
-                  />
+                  <div className="shrink-0 w-72">
+                    <video
+                      data-testid={`video-project-${project.id}`}
+                      src={project.videoUrl}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full object-cover"
+                    />
+                  </div>
                 </div>
 
                 <div className="max-w-4xl">
