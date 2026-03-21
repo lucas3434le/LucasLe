@@ -39,7 +39,7 @@ export default function Home() {
           <button
             data-testid="tab-projects"
             onClick={() => setActiveTab("projects")}
-            className={`text-sm tracking-wide transition-opacity ${
+            className={`text-xs tracking-widest uppercase transition-opacity ${
               activeTab === "projects"
                 ? "text-foreground opacity-100"
                 : "text-foreground opacity-35 hover:opacity-60"
@@ -50,7 +50,7 @@ export default function Home() {
           <button
             data-testid="tab-about"
             onClick={() => setActiveTab("about")}
-            className={`text-sm tracking-wide transition-opacity ${
+            className={`text-xs tracking-widest uppercase transition-opacity ${
               activeTab === "about"
                 ? "text-foreground opacity-100"
                 : "text-foreground opacity-35 hover:opacity-60"
@@ -72,7 +72,7 @@ export default function Home() {
                   className="py-8 group cursor-pointer"
                 >
                   <div className="flex items-baseline justify-between gap-4 mb-2">
-                    <h2 className="text-base font-medium text-foreground group-hover:opacity-60 transition-opacity">
+                    <h2 className="text-base font-medium text-foreground group-hover:opacity-60 transition-opacity uppercase tracking-wider">
                       {project.title}
                     </h2>
                     <span className="text-sm text-foreground/40 shrink-0">{project.year}</span>
@@ -99,7 +99,7 @@ export default function Home() {
         {activeTab === "about" && (
           <div data-testid="section-about" className="space-y-8">
             <div>
-              <h1 className="text-base font-medium text-foreground mb-4">
+              <h1 className="text-base font-medium text-foreground mb-4 uppercase tracking-wider">
                 Naam Achternaam
               </h1>
               <p className="text-sm text-foreground/60 leading-relaxed">
