@@ -13,6 +13,12 @@ const projects = [
       "This project covers the design and building process of a five bar linkage. By using inverse kinematics, it is possible to reach any point in a designated x-y field by giving the stepper motors a specific combination of angles.",
       "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I understand that there is no way to achieve exactly the right tolerances and fittings just by looking at a Solidworks model, so I tested over and over again until I found the perfect smooth fittings. This took a long time, but the hardest part of the project was definitely the electronic connection. Even with the simpelest components and wiring I did not manage to get the microstepping right. The drivers i bought should be capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter alot and made the machine not precise at all. However, the most important objective for me was to implement the concept of inverse kinematics, which is furter explained below.",
     ],
+    image: "https://picsum.photos/seed/proj1main/1600/700",
+    columns: [
+      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
+      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
+      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+    ],
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
@@ -29,6 +35,12 @@ const projects = [
     tags: ["Research", "Strategy"],
     description:
       "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+    image: "https://picsum.photos/seed/proj2main/1600/700",
+    columns: [
+      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
+      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
+      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+    ],
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
@@ -42,6 +54,12 @@ const projects = [
     tags: ["Development"],
     description:
       "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+    image: "https://picsum.photos/seed/proj3main/1600/700",
+    columns: [
+      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
+      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
+      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+    ],
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
@@ -100,38 +118,44 @@ export default function Home() {
                   </span>
                 </div>
 
-                <div className="flex gap-10 mb-10 items-start">
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm text-foreground leading-relaxed mb-4 space-y-4">
-                      {Array.isArray(project.description)
-                        ? project.description.map((para, i) => (
-                            <p key={i}>{para}</p>
-                          ))
-                        : <p>{project.description}</p>}
-                    </div>
-                    <div className="flex flex-wrap gap-4">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs text-foreground tracking-widest uppercase transition-colors duration-200 hover:text-[#7B2535]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                <div className="mb-10 max-w-3xl">
+                  <div className="text-sm text-foreground leading-relaxed mb-4 space-y-4">
+                    {Array.isArray(project.description)
+                      ? project.description.map((para, i) => (
+                          <p key={i}>{para}</p>
+                        ))
+                      : <p>{project.description}</p>}
                   </div>
+                  <div className="flex flex-wrap gap-4">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs text-foreground tracking-widest uppercase transition-colors duration-200 hover:text-[#7B2535]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-                  <div className="shrink-0 w-1/2 -mr-8">
-                    <video
-                      data-testid={`video-project-${project.id}`}
-                      src={project.videoUrl}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full object-cover"
-                    />
-                  </div>
+                <img
+                  data-testid={`image-project-${project.id}`}
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full object-cover mb-12"
+                />
+
+                <div className="grid grid-cols-3 gap-10 mb-12">
+                  {project.columns.map((col, i) => (
+                    <div key={i} data-testid={`column-project-${project.id}-${i}`}>
+                      <h3 className="text-xs font-medium uppercase tracking-widest text-foreground mb-4 transition-colors duration-200 hover:text-[#7B2535]">
+                        {col.title}
+                      </h3>
+                      <p className="text-sm text-foreground leading-relaxed">
+                        {col.text}
+                      </p>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="max-w-4xl">
