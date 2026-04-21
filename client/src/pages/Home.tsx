@@ -45,29 +45,23 @@ export default function Home() {
       <main className="flex-1">
         {activeTab === "projects" && (
           <div data-testid="section-projects" className="px-8 py-20">
-            <ul className="flex flex-col">
-              {projects.map((project, index) => (
-                <li
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project) => (
+                <Link
                   key={project.id}
-                  className={
-                    index < projects.length - 1 ? "border-b border-border" : ""
-                  }
+                  href={`/projects/${project.slug}`}
+                  data-testid={`link-project-${project.id}`}
+                  className="group aspect-[4/5] border border-foreground/30 flex flex-col justify-between p-6 text-foreground transition-all duration-300 ease-out hover:border-[#7B2535] hover:text-[#7B2535] hover:-translate-y-1"
                 >
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    data-testid={`link-project-${project.id}`}
-                    className="flex items-baseline justify-between gap-4 py-8 text-foreground transition-colors duration-200 hover:text-[#7B2535]"
-                  >
-                    <span className="text-sm font-medium uppercase tracking-widest">
-                      {project.title}
-                    </span>
-                    <span className="text-xs tracking-widest">
-                      {project.year}
-                    </span>
-                  </Link>
-                </li>
+                  <span className="text-xs tracking-widest">
+                    {project.year}
+                  </span>
+                  <span className="text-sm font-medium uppercase tracking-widest">
+                    {project.title}
+                  </span>
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
         )}
 
