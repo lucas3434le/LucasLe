@@ -28,9 +28,18 @@ export const projects: Project[] = [
     ],
     image: "https://picsum.photos/seed/proj1main/1600/700",
     columns: [
-      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
-      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
-      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+      {
+        title: "Concept",
+        text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project.",
+      },
+      {
+        title: "Process",
+        text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes.",
+      },
+      {
+        title: "Result",
+        text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen.",
+      },
     ],
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
@@ -42,17 +51,26 @@ export const projects: Project[] = [
   },
   {
     id: 2,
-    slug: "project-two",
-    title: "Project Two",
-    year: "2023",
+    slug: "NEKOCRAB",
+    title: "NEKOCRAB",
+    year: "2026",
     tags: ["Research", "Strategy"],
     description:
-      "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+      "The NEKOCRAB is a completely self-designed four-legged robot that is capable of exactly five actions. These actions are: walking forward, rotating clockwise and anti-clockwise, waving and shaking its ass.",
     image: "https://picsum.photos/seed/proj2main/1600/700",
     columns: [
-      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
-      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
-      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+      {
+        title: "Concept",
+        text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project.",
+      },
+      {
+        title: "Process",
+        text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes.",
+      },
+      {
+        title: "Result",
+        text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen.",
+      },
     ],
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
@@ -69,9 +87,18 @@ export const projects: Project[] = [
       "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
     image: "https://picsum.photos/seed/proj3main/1600/700",
     columns: [
-      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
-      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
-      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+      {
+        title: "Concept",
+        text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project.",
+      },
+      {
+        title: "Process",
+        text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes.",
+      },
+      {
+        title: "Result",
+        text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen.",
+      },
     ],
     calculation: {
       text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
