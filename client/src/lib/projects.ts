@@ -1,0 +1,89 @@
+export type ProjectColumn = { title: string; text: string };
+
+export type Project = {
+  id: number;
+  slug: string;
+  title: string;
+  year: string;
+  tags: string[];
+  description: string | string[];
+  image: string;
+  columns: ProjectColumn[];
+  calculation: {
+    text: string;
+    images: string[];
+  };
+};
+
+export const projects: Project[] = [
+  {
+    id: 1,
+    slug: "project-one",
+    title: "Project One",
+    year: "2024",
+    tags: ["Design", "Development", "Precision"],
+    description: [
+      "This project covers the design and building process of a five bar linkage. By using inverse kinematics, it is possible to reach any point in a designated x-y field by giving the stepper motors a specific combination of angles.",
+      "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I understand that there is no way to achieve exactly the right tolerances and fittings just by looking at a Solidworks model, so I tested over and over again until I found the perfect smooth fittings. This took a long time, but the hardest part of the project was definitely the electronic connection. Even with the simpelest components and wiring I did not manage to get the microstepping right. The drivers i bought should be capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter alot and made the machine not precise at all. However, the most important objective for me was to implement the concept of inverse kinematics, which is furter explained below.",
+    ],
+    image: "https://picsum.photos/seed/proj1main/1600/700",
+    columns: [
+      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
+      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
+      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+    ],
+    calculation: {
+      text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
+      images: [
+        "https://picsum.photos/seed/proj1a/900/500",
+        "https://picsum.photos/seed/proj1b/900/500",
+      ],
+    },
+  },
+  {
+    id: 2,
+    slug: "project-two",
+    title: "Project Two",
+    year: "2023",
+    tags: ["Research", "Strategy"],
+    description:
+      "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+    image: "https://picsum.photos/seed/proj2main/1600/700",
+    columns: [
+      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
+      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
+      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+    ],
+    calculation: {
+      text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
+      images: ["https://picsum.photos/seed/proj2a/900/500"],
+    },
+  },
+  {
+    id: 3,
+    slug: "project-three",
+    title: "Project Three",
+    year: "2022",
+    tags: ["Development"],
+    description:
+      "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
+    image: "https://picsum.photos/seed/proj3main/1600/700",
+    columns: [
+      { title: "Concept", text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project." },
+      { title: "Process", text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes." },
+      { title: "Result", text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen." },
+    ],
+    calculation: {
+      text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
+      images: [
+        "https://picsum.photos/seed/proj3a/900/500",
+        "https://picsum.photos/seed/proj3b/900/500",
+        "https://picsum.photos/seed/proj3c/900/500",
+      ],
+    },
+  },
+];
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
