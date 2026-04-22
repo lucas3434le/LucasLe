@@ -44,7 +44,7 @@ export const projects: Project[] = [
       },
     ],
     calculation: {
-      text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
+      text: "I've made a video of the working project that can be seen trough the QR code. Also,",
       images: [
         "https://picsum.photos/seed/proj1a/900/500",
         "https://picsum.photos/seed/proj1b/900/500",
@@ -70,8 +70,8 @@ export const projects: Project[] = [
         text: "For the software I simply used the arduino IDE environment. The C++ code consists of five functions to connect the hard-coded servo's to a bluetooth device like my phone. The app I used is ROBOREBO (unpaid) becaus I don't want to spend money unnessesairy things. ",
       },
       {
-        title: "Result",
-        text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen.",
+        title: "Discussion",
+        text: "This project also has a lot of mistakes. Not exactly mistakes but more like missed opportunities for improvement. For instance, I didn't start with a specific goal in mind when designing the robot, so it basically has no useful purpose. Also, if you look inside the robot I used a ESP32 shield for simplicity, while I also could've designed a custom PCB to save some space for better cable management. Still the project is a great start to understand real-life motion, with the help hard-coding and using trial and error methods instead of calculating theoretical kinematics.",
       },
     ],
     calculation: {
