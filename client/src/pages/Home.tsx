@@ -61,11 +61,7 @@ export default function Home() {
                     />
                   )}
                   <div className="relative z-10 h-full flex flex-col justify-between p-6">
-                    <span
-                      className={`text-xs tracking-widest ${
-                        project.image ? "text-background" : ""
-                      }`}
-                    >
+                    <span className="text-xs tracking-widest">
                       {project.year}
                     </span>
                     <span
