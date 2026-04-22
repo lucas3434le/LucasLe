@@ -116,7 +116,7 @@ export default function Project() {
               onClick={() => setOpenCalc(!openCalc)}
               className="flex items-center gap-3 text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535] group"
             >
-              <span>Calculation and More</span>
+              <span>BACKGROUND INFORMATION</span>
               <ChevronDown
                 className={`w-3 h-3 transition-transform duration-300 ${
                   openCalc ? "rotate-180" : ""

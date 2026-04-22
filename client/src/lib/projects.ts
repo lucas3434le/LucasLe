@@ -54,18 +54,18 @@ export const projects: Project[] = [
     slug: "NEKOCRAB",
     title: "NEKOCRAB",
     year: "2026",
-    tags: ["Research", "Strategy"],
+    tags: ["Mobility design", "Servo control"],
     description:
       "The NEKOCRAB is a completely self-designed four-legged robot that is capable of exactly five actions. These actions are: walking forward, rotating clockwise and anti-clockwise, waving and shaking its ass.",
     image: "https://picsum.photos/seed/proj2main/1600/700",
     columns: [
       {
-        title: "Concept",
-        text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project.",
+        title: "DESIGN",
+        text: "The robot is completely designed in SolidWorks. I used a caliper and open-source 3D-models of electronic components to get accurate measurements for the real body. After the computer aided design I 3D-printed all the functional bodyparts. All the electronics fit perfectly in every pressfitted PLA part.",
       },
       {
-        title: "Process",
-        text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes.",
+        title: "SOFTWARE",
+        text: "For the software I simply used the arduino IDE environment. The C++ code consists of five functions to connect the hard-coded servo's to a bluetooth device like my phone. The app I used is ROBOREBO (unpaid) becaus I don't want to spend money unnessesairy things. ",
       },
       {
         title: "Result",
