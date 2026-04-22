@@ -99,7 +99,11 @@ export default function Project() {
         <section className="px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
             {project.columns.map((col, i) => (
-              <div key={i} data-testid={`column-project-${project.id}-${i}`}>
+              <div
+                key={i}
+                data-testid={`column-project-${project.id}-${i}`}
+                className="border border-foreground p-6"
+              >
                 <h3 className="text-xs font-medium uppercase tracking-widest text-foreground mb-4 transition-colors duration-200 hover:text-[#7B2535]">
                   {col.title}
                 </h3>
