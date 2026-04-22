@@ -1,5 +1,6 @@
 import nekocrabImage from "@assets/Untitled_Project_Camera_SOLIDWORKS_Viewport_1776861105781.jpg";
 import nekocrabBackgroundImage from "@assets/Untitled_Project_(2)_Camera_SOLIDWORKS_Viewport_1776863904046.jpg";
+import nekocrabQrCode from "@assets/image_1776880102094.png";
 
 export type ProjectColumn = { title: string; text: string };
 
@@ -77,7 +78,7 @@ export const projects: Project[] = [
     ],
     calculation: {
       text: "Here I added a QR code to see the working project. There are also more images of the robot.",
-      images: [nekocrabBackgroundImage],
+      images: [nekocrabBackgroundImage, nekocrabQrCode],
     },
   },
   {
