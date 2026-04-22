@@ -94,7 +94,7 @@ export default function Project() {
             data-testid={`image-project-${project.id}`}
             src={project.image}
             alt={project.title}
-            className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] object-cover mb-12"
+            className="w-screen relative left-1/2 -translate-x-1/2 object-cover mb-12"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
