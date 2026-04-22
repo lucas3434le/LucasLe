@@ -61,10 +61,18 @@ export default function Home() {
                     />
                   )}
                   <div className="relative z-10 h-full flex flex-col justify-between p-6">
-                    <span className="text-xs tracking-widest">
+                    <span
+                      className={`text-xs tracking-widest ${
+                        project.image ? "text-background" : ""
+                      }`}
+                    >
                       {project.year}
                     </span>
-                    <span className="text-sm font-medium uppercase tracking-widest">
+                    <span
+                      className={`text-sm font-medium uppercase tracking-widest ${
+                        project.image ? "text-background" : ""
+                      }`}
+                    >
                       {project.title}
                     </span>
                   </div>
