@@ -79,7 +79,7 @@ export default function Project() {
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs text-foreground tracking-widest uppercase transition-colors duration-200 hover:text-[#7B2535]"
+                  className="text-xs text-foreground tracking-widest uppercase transition-colors duration-200 hover:text-[#7B2535] border border-foreground px-3 py-1.5"
                 >
                   {tag}
                 </span>
