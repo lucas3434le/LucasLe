@@ -51,14 +51,23 @@ export default function Home() {
                   key={project.id}
                   href={`/projects/${project.slug}`}
                   data-testid={`link-project-${project.id}`}
-                  className="group aspect-[4/5] border border-foreground/30 flex flex-col justify-between p-6 text-foreground transition-all duration-300 ease-out hover:border-[#7B2535] hover:text-[#7B2535] hover:-translate-y-1"
+                  className="group relative aspect-[4/5] border border-foreground/30 overflow-hidden text-foreground transition-all duration-300 ease-out hover:border-[#7B2535] hover:text-[#7B2535] hover:-translate-y-1"
                 >
-                  <span className="text-xs tracking-widest">
-                    {project.year}
-                  </span>
-                  <span className="text-sm font-medium uppercase tracking-widest">
-                    {project.title}
-                  </span>
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  )}
+                  <div className="relative z-10 h-full flex flex-col justify-between p-6">
+                    <span className="text-xs tracking-widest">
+                      {project.year}
+                    </span>
+                    <span className="text-sm font-medium uppercase tracking-widest">
+                      {project.title}
+                    </span>
+                  </div>
                 </Link>
               ))}
             </div>

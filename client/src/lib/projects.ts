@@ -1,3 +1,5 @@
+import nekocrabImage from "@assets/Untitled_Project_Camera_SOLIDWORKS_Viewport_1776861105781.jpg";
+
 export type ProjectColumn = { title: string; text: string };
 
 export type Project = {
@@ -57,7 +59,7 @@ export const projects: Project[] = [
     tags: ["Mobility design", "Servo control"],
     description:
       "The NEKOCRAB is a completely self-designed four-legged robot that is capable of exactly five actions. These actions are: walking forward, rotating clockwise and anti-clockwise, waving and shaking its ass.",
-    image: "https://picsum.photos/seed/proj2main/1600/700",
+    image: nekocrabImage,
     columns: [
       {
         title: "DESIGN",
