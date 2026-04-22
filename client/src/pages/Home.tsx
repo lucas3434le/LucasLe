@@ -85,11 +85,10 @@ export default function Home() {
           >
             <div>
               <h1 className="text-sm font-medium uppercase tracking-widest text-foreground mb-5">
-                Naam Achternaam
+                Lucas Le
               </h1>
               <p className="text-sm text-foreground leading-relaxed">
-                Een korte beschrijving van wie je bent en wat je doet. Je kunt
-                hier vertellen over je achtergrond, interesses en werkwijze.
+                I am a  19 year old student at the Technical University of Delft, studying Mechanical Engineering. I am currently in my second bachelor year and I am very passionate about robotics and automation. You can find my projects on this website. Also, you can find my LinkedIn profile and email address below.
               </p>
             </div>
 
@@ -105,16 +104,18 @@ export default function Home() {
               <ul className="space-y-3">
                 <li>
                   <a
-                    href="mailto:mail@example.com"
+                    href="mailto:lucas.le18092006@gmail.com"
                     data-testid="link-email"
                     className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535]"
                   >
-                    mail@example.com
+                    lucas.le18092006@gmail.com
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="https://www.linkedin.com/in/lucas-le-095b25268/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     data-testid="link-linkedin"
                     className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535]"
                   >

@@ -75,7 +75,7 @@ export const projects: Project[] = [
       },
     ],
     calculation: {
-      text: "Here you can add a more detailed explanation of the calculations, methodology, or process behind this project. This section can hold as much text as needed and stretches nearly the full width of the screen for comfortable reading.",
+      text: "Here I added a QR code to see the working project. There are also more images of the robot.",
       images: ["https://picsum.photos/seed/proj2a/900/500"],
     },
   },
