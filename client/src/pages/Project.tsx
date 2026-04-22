@@ -58,11 +58,8 @@ export default function Project() {
         </nav>
       </header>
 
-      <main className="flex-1">
-        <section
-          data-testid={`project-detail-${project.id}`}
-          className="px-8 py-20"
-        >
+      <main className="flex-1 pt-20 pb-20" data-testid={`project-detail-${project.id}`}>
+        <section className="px-8">
           <div className="flex items-baseline justify-between gap-4 mb-6 max-w-2xl">
             <h1 className="text-sm font-medium uppercase tracking-widest text-foreground">
               {project.title}
@@ -90,13 +87,16 @@ export default function Project() {
             </div>
           </div>
 
-          <img
-            data-testid={`image-project-${project.id}`}
-            src={project.image}
-            alt={project.title}
-            className="block w-[calc(100%+4rem)] -mx-8 object-cover mb-12"
-          />
+        </section>
 
+        <img
+          data-testid={`image-project-${project.id}`}
+          src={project.image}
+          alt={project.title}
+          className="block w-full object-cover mb-12"
+        />
+
+        <section className="px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
             {project.columns.map((col, i) => (
               <div key={i} data-testid={`column-project-${project.id}-${i}`}>
