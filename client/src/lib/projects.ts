@@ -44,7 +44,7 @@ export const projects: Project[] = [
       },
     ],
     calculation: {
-      text: "I've made a video of the working project that can be seen trough the QR code. Also,",
+      text: "jeloo",
       images: [
         "https://picsum.photos/seed/proj1a/900/500",
         "https://picsum.photos/seed/proj1b/900/500",
