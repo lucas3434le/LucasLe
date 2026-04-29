@@ -15,7 +15,7 @@ export type Project = {
   image: string;
   columns: ProjectColumn[];
   calculation: {
-    text: string;
+    text: string | string[];
     images: string[];
   };
 };
@@ -28,8 +28,7 @@ export const projects: Project[] = [
     year: "2024",
     tags: ["Design", "Development", "Precision"],
     description: [
-      "The SCARAPAINTER is a penplotter which uses a different movement system than you would usually find in drawing-robots. The parallel scara system makes the machine more compact and material efficient. Two stepper motors control the x-y axis, while a servo pushes a pen down over the z-axis. This project covers the design and building process of a five bar linkage. By using inverse kinematics, it is possible to reach any point in a designated x-y field by giving the stepper motors a specific combination of angles.",
-      "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I understand that there is no way to achieve exactly the right tolerances and fittings just by looking at a Solidworks model, so I tested over and over again until I found the perfect smooth fittings. This took a long time, but the hardest part of the project was definitely the electronic connection. Even with the simpelest components and wiring I did not manage to get the microstepping right. The drivers i bought should be capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter alot and made the machine not precise at all. However, the most important objective for me was to implement the concept of inverse kinematics, which is furter explained below.",
+      "The SCARAPAINTER is a penplotter which uses a different movement system than you would usually find in drawing-robots. The parallel scara system makes the machine more compact and material efficient. Two stepper motors control the x-y axis, while a servo pushes a pen down over the z-axis. ",
     ],
     image: projectOneImage,
     columns: [
@@ -47,7 +46,10 @@ export const projects: Project[] = [
       },
     ],
     calculation: {
-      text: "jeloo",
+      text: [
+        "This project covers the design and building process of a five bar linkage. By using inverse kinematics, it is possible to reach any point in a designated x-y field by giving the stepper motors a specific combination of angles.",
+        "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I understand that there is no way to achieve exactly the right tolerances and fittings just by looking at a Solidworks model, so I tested over and over again until I found the perfect smooth fittings. This took a long time, but the hardest part of the project was definitely the electronic connection. Even with the simpelest components and wiring I did not manage to get the microstepping right. The drivers i bought should be capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter alot and made the machine not precise at all. However, the most important objective for me was to implement the concept of inverse kinematics, which is furter explained below.",
+      ],
       images: [
         "https://picsum.photos/seed/proj1a/900/500",
         "https://picsum.photos/seed/proj1b/900/500",

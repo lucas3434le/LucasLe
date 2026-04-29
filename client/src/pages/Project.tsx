@@ -133,9 +133,13 @@ export default function Project() {
                 data-testid={`calc-content-${project.id}`}
                 className="mt-8 border-t border-border pt-8"
               >
-                <p className="text-sm text-foreground leading-relaxed mb-10 max-w-3xl">
-                  {project.calculation.text}
-                </p>
+                <div className="text-sm text-foreground leading-relaxed mb-10 max-w-3xl space-y-4">
+                  {Array.isArray(project.calculation.text)
+                    ? project.calculation.text.map((para, i) => (
+                        <p key={i}>{para}</p>
+                      ))
+                    : <p>{project.calculation.text}</p>}
+                </div>
                 <div className="flex flex-col gap-6">
                   {project.calculation.images.map((src, i) => (
                     <img
