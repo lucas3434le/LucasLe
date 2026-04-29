@@ -57,12 +57,10 @@ export default function Home() {
                     <img
                       src={project.image}
                       alt={project.title}
-                      className={`absolute inset-0 w-full h-full object-cover ${
-                        project.slug === "project-one" ? "scale-75" : ""
-                      }`}
+                      className="absolute inset-0 w-full h-full object-cover"
                       style={
                         project.slug === "project-one"
-                          ? { objectPosition: "20% 50%" }
+                          ? { objectPosition: "0% 50%" }
                           : undefined
                       }
                     />
