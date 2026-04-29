@@ -28,27 +28,27 @@ export const projects: Project[] = [
     year: "2024",
     tags: ["Design", "Development", "Precision"],
     description: [
-      "The SCARAPAINTER is a penplotter which uses a different movement system than you would usually find in drawing-robots. The parallel scara system makes the machine more compact and material efficient. Two stepper motors control the x-y axis, while a servo pushes a pen down over the z-axis. ",
+      "The SCARAPAINTER is a pen plotter that uses a different movement system than you would usually find in drawing robots. The parallel SCARA system makes the machine more compact and material-efficient. Two stepper motors control the x- and y-axes, while a servo pushes the pen down along the z-axis.",
     ],
     image: projectOneImage,
     columns: [
       {
         title: "DESIGN",
-        text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project.",
+        text: "For this project I put a lot of effort into perfecting the mechanical design. The arms must be constrained as strictly as possible to guarantee high precision of the pen. The best option would obviously be to use bearings in the joints, but because I was on a tight budget and figured the machine wouldn't fail at this scale, I fully 3D-printed every joint. Luckily, I was able to use PLA and iterate many times without spending a lot of money until I found the perfect fit for every joint.",
       },
       {
         title: "SOFTWARE",
-        text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes.",
+        text: "At this point I ran into a problem that affected most of the machine's functions: the microsteps were not working properly (see Background Information). However, I still wanted to complete the project. I derived the required inverse kinematic equations and implemented them in Desmos. This gave me an easy visualisation of the machine and the angles needed to reach certain positions in the xy-plane. I then translated these angles into G-code and used LaserGRBL to control the steppers. This way, the machine could move to the designated points.",
       },
       {
         title: "DISCUSSION",
-        text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen.",
+        text: "There is a lot of room for improvement. First of all, using cheap electronics caused issues with precision. An easy fix would be to look at more trusted components from different brands. Also, using a parallel SCARA system for a pen plotter is one of the worst possible choices, because even the slightest angular displacement results in a wobbly line. This movement system would fit much better in a pick-and-place arrangement.",
       },
     ],
     calculation: {
       text: [
-        "This project covers the design and building process of a five bar linkage. By using inverse kinematics, it is possible to reach any point in a designated x-y field by giving the stepper motors a specific combination of angles.",
-        "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I understand that there is no way to achieve exactly the right tolerances and fittings just by looking at a Solidworks model, so I tested over and over again until I found the perfect smooth fittings. This took a long time, but the hardest part of the project was definitely the electronic connection. Even with the simpelest components and wiring I did not manage to get the microstepping right. The drivers i bought should be capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter alot and made the machine not precise at all. However, the most important objective for me was to implement the concept of inverse kinematics, which is furter explained below.",
+        "This project covers the design and building process of a five-bar linkage. By using inverse kinematics, it is possible to reach any point in a designated x-y field by giving the stepper motors a specific combination of angles.",
+        "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I knew there was no way to achieve exactly the right tolerances and fittings just by looking at a SolidWorks model, so I tested over and over again until I found the perfect smooth fit. This took a long time, but the hardest part of the project was definitely the electronics. Even with the simplest components and wiring, I could not manage to get the microstepping right. The drivers I bought should have been capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter a lot and made the machine far from precise. However, the most important objective for me was to implement the concept of inverse kinematics, which is further explained below.",
       ],
       images: [
         "https://picsum.photos/seed/proj1a/900/500",
@@ -63,20 +63,20 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["Mobility design", "Servo control"],
     description:
-      "The NEKOCRAB is a completely self-designed four-legged robot that is capable of exactly five actions. These actions are: walking forward, rotating clockwise and anti-clockwise, waving and shaking its ass.",
+      "The NEKOCRAB is a completely self-designed four-legged robot that is capable of exactly five actions: walking forward, rotating clockwise, rotating counter-clockwise, waving, and shaking its rear end.",
     image: nekocrabImage,
     columns: [
       {
         title: "DESIGN",
-        text: "The robot is completely designed in SolidWorks. I used a caliper and open-source 3D-models of electronic components to get accurate measurements for the real body. After the computer aided design I 3D-printed all the functional bodyparts. All the electronics fit perfectly in every pressfitted PLA part.",
+        text: "The robot is fully designed in SolidWorks. I used a caliper and open-source 3D models of the electronic components to get accurate measurements for the real body. After the computer-aided design phase, I 3D-printed all the functional body parts. All the electronics fit perfectly into every press-fitted PLA part.",
       },
       {
         title: "SOFTWARE",
-        text: "For the software I simply used the arduino IDE environment. The C++ code consists of five functions to connect the hard-coded servo's to a bluetooth device like my phone. The app I used is ROBOREBO (unpaid) becaus I don't want to spend money unnessesairy things. ",
+        text: "For the software, I simply used the Arduino IDE. The C++ code consists of five functions that connect the hard-coded servos to a Bluetooth device like my phone. The app I used is RoboRemo (free), because I didn't want to spend money on unnecessary things.",
       },
       {
-        title: "Discussion",
-        text: "This project also has a lot of mistakes. Not exactly mistakes but more like missed opportunities for improvement. For instance, I didn't start with a specific goal in mind when designing the robot, so it basically has no useful purpose. Also, if you look inside the robot I used a ESP32 shield for simplicity, while I also could've designed a custom PCB to save some space for better cable management. Still the project is a great start to understand real-life motion, with the help hard-coding and using trial and error methods instead of calculating theoretical kinematics.",
+        title: "DISCUSSION",
+        text: "This project also has its share of mistakes — or rather, missed opportunities for improvement. For instance, I didn't start with a specific goal in mind when designing the robot, so it basically has no useful purpose. Also, looking inside the robot, I used an ESP32 shield for simplicity, while I could just as well have designed a custom PCB to save space and improve cable management. Still, the project is a great starting point for understanding real-life motion through hard-coding and trial-and-error methods, instead of calculating theoretical kinematics.",
       },
     ],
     calculation: {
