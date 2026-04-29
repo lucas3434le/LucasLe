@@ -9,6 +9,7 @@ import scaraJoint1 from "@assets/Schermafbeelding_2026-04-29_224655_177749591290
 import scaraJoint2 from "@assets/Schermafbeelding_2026-04-29_224629_1777495912906.png";
 import scaraPenHolder from "@assets/Schermafbeelding_2026-04-29_224556_1777495912907.png";
 import scaraOverview from "@assets/Schermafbeelding_2026-04-29_224537_1777495912908.png";
+import scaraKinematics from "@assets/image_1777496413859.png";
 
 export type ProjectColumn = { title: string; text: string };
 
@@ -55,7 +56,7 @@ export const projects: Project[] = [
     calculation: {
       text: [
         "This project covers the design and building process of a five-bar linkage. By using inverse kinematics, it is possible to reach any point in a designated x-y field by giving the stepper motors a specific combination of angles.",
-        "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I knew there was no way to achieve exactly the right tolerances and fittings just by looking at a SolidWorks model, so I tested over and over again until I found the perfect smooth fit. This took a long time, but the hardest part of the project was definitely the electronics. Even with the simplest components and wiring, I could not manage to get the microstepping right. The drivers I bought should have been capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter a lot and made the machine far from precise. However, the most important objective for me was to implement the concept of inverse kinematics, which is further explained below.",
+        "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I knew there was no way to achieve exactly the right tolerances and fittings just by looking at a SolidWorks model, so I tested over and over again until I found the perfect smooth fit. This took a long time, but the hardest part of the project was definitely the electronics. Even with the simplest components and wiring, I could not manage to get the microstepping right. The drivers I bought should have been capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter a lot and made the machine far from precise. However, the most important objective for me was to implement the concept of inverse kinematics.",
       ],
       images: [
         scaraOverview,
@@ -64,6 +65,7 @@ export const projects: Project[] = [
         scaraJoint2,
         scaraElectronics1,
         scaraElectronics2,
+        scaraKinematics,
         scaraQrCode,
       ],
     },
