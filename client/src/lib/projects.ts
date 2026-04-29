@@ -2,6 +2,13 @@ import projectOneImage from "@assets/Untitled_Project_1777491479947.jpg";
 import nekocrabImage from "@assets/Untitled_Project_Camera_SOLIDWORKS_Viewport_1776861105781.jpg";
 import nekocrabBackgroundImage from "@assets/Untitled_Project_(2)_Camera_SOLIDWORKS_Viewport_1776863904046.jpg";
 import nekocrabQrCode from "@assets/image_1776880102094.png";
+import scaraQrCode from "@assets/scarapainterQRcode_1777495887873.jpg";
+import scaraElectronics1 from "@assets/20260429_224836_1777495887874.jpg";
+import scaraElectronics2 from "@assets/20260429_224830_1777495887875.jpg";
+import scaraJoint1 from "@assets/Schermafbeelding_2026-04-29_224655_1777495912906.png";
+import scaraJoint2 from "@assets/Schermafbeelding_2026-04-29_224629_1777495912906.png";
+import scaraPenHolder from "@assets/Schermafbeelding_2026-04-29_224556_1777495912907.png";
+import scaraOverview from "@assets/Schermafbeelding_2026-04-29_224537_1777495912908.png";
 
 export type ProjectColumn = { title: string; text: string };
 
@@ -51,8 +58,13 @@ export const projects: Project[] = [
         "To make this machine work, the arms must be as stiff as possible while the joints remain lightweight and smooth. I knew there was no way to achieve exactly the right tolerances and fittings just by looking at a SolidWorks model, so I tested over and over again until I found the perfect smooth fit. This took a long time, but the hardest part of the project was definitely the electronics. Even with the simplest components and wiring, I could not manage to get the microstepping right. The drivers I bought should have been capable of 1/32 microstepping, while I was only able to achieve the standard full step. This caused the robot arm to stutter a lot and made the machine far from precise. However, the most important objective for me was to implement the concept of inverse kinematics, which is further explained below.",
       ],
       images: [
-        "https://picsum.photos/seed/proj1a/900/500",
-        "https://picsum.photos/seed/proj1b/900/500",
+        scaraOverview,
+        scaraPenHolder,
+        scaraJoint1,
+        scaraJoint2,
+        scaraElectronics1,
+        scaraElectronics2,
+        scaraQrCode,
       ],
     },
   },

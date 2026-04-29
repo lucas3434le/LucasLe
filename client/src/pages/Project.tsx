@@ -140,25 +140,39 @@ export default function Project() {
                       ))
                     : <p>{project.calculation.text}</p>}
                 </div>
-                <div className="flex flex-col gap-6">
-                  {project.calculation.images.map((src, i) => {
-                    const isNekocrabQr =
-                      project.slug === "NEKOCRAB" && i === 1;
-                    return (
+                {project.slug === "project-one" ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {project.calculation.images.map((src, i) => (
                       <img
                         key={i}
                         data-testid={`calc-image-${project.id}-${i}`}
                         src={src}
                         alt={`${project.title} — afbeelding ${i + 1}`}
-                        className={
-                          isNekocrabQr
-                            ? "w-[40vw] object-contain"
-                            : "w-full max-w-4xl object-cover"
-                        }
+                        className="w-full aspect-[4/3] object-cover"
                       />
-                    );
-                  })}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-6">
+                    {project.calculation.images.map((src, i) => {
+                      const isNekocrabQr =
+                        project.slug === "NEKOCRAB" && i === 1;
+                      return (
+                        <img
+                          key={i}
+                          data-testid={`calc-image-${project.id}-${i}`}
+                          src={src}
+                          alt={`${project.title} — afbeelding ${i + 1}`}
+                          className={
+                            isNekocrabQr
+                              ? "w-[40vw] object-contain"
+                              : "w-full max-w-4xl object-cover"
+                          }
+                        />
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </div>
