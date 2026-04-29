@@ -50,7 +50,11 @@ export default function Home() {
                 const tileContent = (
                   <>
                     {project.comingSoon ? (
-                      <div className="absolute inset-0 w-full h-full bg-[#1a1a1a]" />
+                      <>
+                        <div className="absolute inset-0 w-full h-full bg-[#1a1a1a]" />
+                        <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-6 bg-background/90" />
+                        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-6 bg-background/90" />
+                      </>
                     ) : (
                       project.image && (
                         <img
