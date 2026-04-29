@@ -141,16 +141,25 @@ export default function Project() {
                     : <p>{project.calculation.text}</p>}
                 </div>
                 {project.slug === "project-one" || project.slug === "NEKOCRAB" ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {project.calculation.images.map((src, i) => (
-                      <img
-                        key={i}
-                        data-testid={`calc-image-${project.id}-${i}`}
-                        src={src}
-                        alt={`${project.title} — afbeelding ${i + 1}`}
-                        className="w-full aspect-[4/3] object-cover"
-                      />
-                    ))}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    {project.calculation.images.map((src, i) => {
+                      const isQr =
+                        (project.slug === "project-one" && i === project.calculation.images.length - 1) ||
+                        (project.slug === "NEKOCRAB" && i === 1);
+                      return (
+                        <img
+                          key={i}
+                          data-testid={`calc-image-${project.id}-${i}`}
+                          src={src}
+                          alt={`${project.title} — afbeelding ${i + 1}`}
+                          className={
+                            isQr
+                              ? "w-full aspect-[4/3] object-contain"
+                              : "w-full aspect-[4/3] object-cover"
+                          }
+                        />
+                      );
+                    })}
                   </div>
                 ) : (
                   <div className="flex flex-col gap-6">
