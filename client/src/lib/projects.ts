@@ -24,8 +24,8 @@ export const projects: Project[] = [
   {
     id: 1,
     slug: "project-one",
-    title: "Project One",
-    year: "2024",
+    title: "SCARAPAINTER",
+    year: "2026",
     tags: ["Design", "Development", "Precision"],
     description: [
       "The SCARAPAINTER is a pen plotter that uses a different movement system than you would usually find in drawing robots. The parallel SCARA system makes the machine more compact and material-efficient. Two stepper motors control the x- and y-axes, while a servo pushes the pen down along the z-axis.",
