@@ -61,7 +61,7 @@ export default function Project() {
       <main className="flex-1 pt-20 pb-20" data-testid={`project-detail-${project.id}`}>
         <section className="px-8">
           <div className="flex items-baseline justify-between gap-4 mb-6 max-w-2xl">
-            <h1 className="text-sm font-medium uppercase tracking-widest text-foreground">
+            <h1 className="text-3xl md:text-5xl font-medium uppercase tracking-widest text-foreground">
               {project.title}
             </h1>
             <span className="text-xs text-foreground shrink-0 tracking-widest">
