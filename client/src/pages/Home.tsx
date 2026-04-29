@@ -58,6 +58,11 @@ export default function Home() {
                       src={project.image}
                       alt={project.title}
                       className="absolute inset-0 w-full h-full object-cover"
+                      style={
+                        project.slug === "project-one"
+                          ? { objectPosition: "80% 50%" }
+                          : undefined
+                      }
                     />
                   )}
                   <div className="relative z-10 h-full flex flex-col justify-between p-6">
