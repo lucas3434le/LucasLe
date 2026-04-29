@@ -18,7 +18,7 @@ export default function Project() {
             data-testid="link-portfolio"
             className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535]"
           >
-            Portfolio
+            Portfolio · Lucas Le
           </Link>
         </header>
         <main className="flex-1 px-8 py-20">
