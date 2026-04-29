@@ -60,7 +60,7 @@ export default function Home() {
                       className="absolute inset-0 w-full h-full object-cover"
                       style={
                         project.slug === "project-one"
-                          ? { objectPosition: "80% 50%" }
+                          ? { objectPosition: "20% 50%" }
                           : undefined
                       }
                     />
