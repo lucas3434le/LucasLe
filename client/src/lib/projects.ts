@@ -34,15 +34,15 @@ export const projects: Project[] = [
     image: projectOneImage,
     columns: [
       {
-        title: "Concept",
+        title: "DESIGN",
         text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project.",
       },
       {
-        title: "Process",
+        title: "SOFTWARE",
         text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes.",
       },
       {
-        title: "Result",
+        title: "DISCUSSION",
         text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen.",
       },
     ],
@@ -93,15 +93,15 @@ export const projects: Project[] = [
     image: "https://picsum.photos/seed/proj3main/1600/700",
     columns: [
       {
-        title: "Concept",
+        title: "DESIGN",
         text: "Korte beschrijving van het idee, de inspiratie en het uitgangspunt van het project.",
       },
       {
-        title: "Process",
+        title: "SOFTWARE",
         text: "Korte beschrijving van het ontwerp- en bouwproces, de iteraties en gemaakte keuzes.",
       },
       {
-        title: "Result",
+        title: "DISCUSSION",
         text: "Korte beschrijving van het eindresultaat, geleerde lessen en mogelijke vervolgstappen.",
       },
     ],
