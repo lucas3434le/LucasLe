@@ -2,6 +2,10 @@ import projectOneImage from "@assets/Untitled_Project_1777491479947.jpg";
 import nekocrabImage from "@assets/Untitled_Project_Camera_SOLIDWORKS_Viewport_1776861105781.jpg";
 import nekocrabBackgroundImage from "@assets/Untitled_Project_(2)_Camera_SOLIDWORKS_Viewport_1776863904046.jpg";
 import nekocrabQrCode from "@assets/image_1776880102094.png";
+import nekocrabExtra1 from "@assets/IMG-20260417-WA0000_1777496974595.jpeg";
+import nekocrabExtra2 from "@assets/Screenshot_20260429_230652_Photos_1777496974596.jpg";
+import nekocrabExtra3 from "@assets/20260416_163152_1777496974597.jpg";
+import nekocrabExtra4 from "@assets/20260416_163204_1777496974598.jpg";
 import scaraQrCode from "@assets/scarapainterQRcode_1777495887873.jpg";
 import scaraElectronics1 from "@assets/20260429_224836_1777495887874.jpg";
 import scaraElectronics2 from "@assets/20260429_224830_1777495887875.jpg";
@@ -95,7 +99,14 @@ export const projects: Project[] = [
     ],
     calculation: {
       text: "Here I added a QR code to see the working project. There are also more images of the robot.",
-      images: [nekocrabBackgroundImage, nekocrabQrCode],
+      images: [
+        nekocrabBackgroundImage,
+        nekocrabQrCode,
+        nekocrabExtra1,
+        nekocrabExtra2,
+        nekocrabExtra3,
+        nekocrabExtra4,
+      ],
     },
   },
   {
