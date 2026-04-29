@@ -22,7 +22,7 @@ export default function Home() {
           data-testid="link-portfolio"
           className="text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535]"
         >
-          Portfolio
+          Portfolio · Lucas Le
         </Link>
         <nav className="flex gap-8">
           <Link
@@ -94,14 +94,6 @@ export default function Home() {
               </h1>
               <p className="text-sm text-foreground leading-relaxed">
                 I am a  19 year old student at the Technical University of Delft, studying Mechanical Engineering. I am currently in my second bachelor year and I am very passionate about robotics and automation. You can find my projects on this website. Also, you can find my LinkedIn profile and email address below.
-              </p>
-            </div>
-
-            <div>
-              <p className="text-sm text-foreground leading-relaxed">
-                Momenteel werk je aan projecten die te maken hebben met design,
-                technologie of andere vakgebieden. Je werkt graag samen met
-                gelijkgestemde mensen.
               </p>
             </div>
 
