@@ -118,11 +118,11 @@ export default function Project() {
             <button
               data-testid={`dropdown-calc-${project.id}`}
               onClick={() => setOpenCalc(!openCalc)}
-              className="flex items-center gap-3 text-xs tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535] group"
+              className="flex items-center gap-3 text-base md:text-2xl tracking-widest uppercase text-foreground transition-colors duration-200 hover:text-[#7B2535] group"
             >
               <span>BACKGROUND INFORMATION</span>
               <ChevronDown
-                className={`w-3 h-3 transition-transform duration-300 ${
+                className={`w-4 h-4 md:w-6 md:h-6 transition-transform duration-300 ${
                   openCalc ? "rotate-180" : ""
                 }`}
               />
