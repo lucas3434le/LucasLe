@@ -46,39 +46,69 @@ export default function Home() {
         {activeTab === "projects" && (
           <div data-testid="section-projects" className="px-8 py-20">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {projects.map((project) => (
-                <Link
-                  key={project.id}
-                  href={`/projects/${project.slug}`}
-                  data-testid={`link-project-${project.id}`}
-                  className="group relative aspect-[4/5] border border-foreground/30 overflow-hidden text-foreground transition-all duration-300 ease-out hover:border-[#7B2535] hover:text-[#7B2535] hover:-translate-y-1"
-                >
-                  {project.image && (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="absolute inset-0 w-full h-full object-cover"
-                      style={
-                        project.slug === "project-one"
-                          ? { objectPosition: "0% 50%" }
-                          : undefined
-                      }
-                    />
-                  )}
-                  <div className="relative z-10 h-full flex flex-col justify-between p-6">
-                    <span className="text-xs tracking-widest">
-                      {project.year}
-                    </span>
-                    <span
-                      className={`text-sm font-medium uppercase tracking-widest ${
-                        project.image ? "text-background" : ""
-                      }`}
+              {projects.map((project) => {
+                const tileContent = (
+                  <>
+                    {project.comingSoon ? (
+                      <div className="absolute inset-0 w-full h-full bg-[#1a1a1a]" />
+                    ) : (
+                      project.image && (
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="absolute inset-0 w-full h-full object-cover"
+                          style={
+                            project.slug === "project-one"
+                              ? { objectPosition: "0% 50%" }
+                              : undefined
+                          }
+                        />
+                      )
+                    )}
+                    <div className="relative z-10 h-full flex flex-col justify-between p-6">
+                      <span
+                        className={`text-xs tracking-widest ${
+                          project.comingSoon ? "text-background" : ""
+                        }`}
+                      >
+                        {project.year}
+                      </span>
+                      <span
+                        className={`text-sm font-medium uppercase tracking-widest ${
+                          project.comingSoon || project.image
+                            ? "text-background"
+                            : ""
+                        }`}
+                      >
+                        {project.title}
+                      </span>
+                    </div>
+                  </>
+                );
+
+                if (project.comingSoon) {
+                  return (
+                    <div
+                      key={project.id}
+                      data-testid={`tile-project-${project.id}`}
+                      className="relative aspect-[4/5] border border-foreground/30 overflow-hidden text-foreground cursor-not-allowed select-none"
                     >
-                      {project.title}
-                    </span>
-                  </div>
-                </Link>
-              ))}
+                      {tileContent}
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={project.id}
+                    href={`/projects/${project.slug}`}
+                    data-testid={`link-project-${project.id}`}
+                    className="group relative aspect-[4/5] border border-foreground/30 overflow-hidden text-foreground transition-all duration-300 ease-out hover:border-[#7B2535] hover:text-[#7B2535] hover:-translate-y-1"
+                  >
+                    {tileContent}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         )}

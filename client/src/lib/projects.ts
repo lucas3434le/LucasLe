@@ -30,6 +30,7 @@ export type Project = {
     text: string | string[];
     images: string[];
   };
+  comingSoon?: boolean;
 };
 
 export const projects: Project[] = [
@@ -112,12 +113,13 @@ export const projects: Project[] = [
   {
     id: 3,
     slug: "project-three",
-    title: "Project Three",
-    year: "2022",
+    title: "Coming soon",
+    year: "2026",
     tags: ["Development"],
     description:
       "A short description of what this project is about, the challenge it addressed, and the approach taken to solve it. This is a few sentences long to give context.",
-    image: "https://picsum.photos/seed/proj3main/1600/700",
+    image: "",
+    comingSoon: true,
     columns: [
       {
         title: "DESIGN",
