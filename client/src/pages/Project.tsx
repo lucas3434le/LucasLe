@@ -140,7 +140,7 @@ export default function Project() {
                       ))
                     : <p>{project.calculation.text}</p>}
                 </div>
-                {project.slug === "project-one" ? (
+                {project.slug === "project-one" || project.slug === "NEKOCRAB" ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {project.calculation.images.map((src, i) => (
                       <img
@@ -151,38 +151,6 @@ export default function Project() {
                         className="w-full aspect-[4/3] object-cover"
                       />
                     ))}
-                  </div>
-                ) : project.slug === "NEKOCRAB" ? (
-                  <div className="flex flex-col gap-6">
-                    {project.calculation.images[0] && (
-                      <img
-                        data-testid={`calc-image-${project.id}-0`}
-                        src={project.calculation.images[0]}
-                        alt={`${project.title} — afbeelding 1`}
-                        className="w-full max-w-4xl object-cover"
-                      />
-                    )}
-                    {project.calculation.images[1] && (
-                      <img
-                        data-testid={`calc-image-${project.id}-1`}
-                        src={project.calculation.images[1]}
-                        alt={`${project.title} — afbeelding 2`}
-                        className="w-[40vw] object-contain"
-                      />
-                    )}
-                    {project.calculation.images.length > 2 && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {project.calculation.images.slice(2).map((src, i) => (
-                          <img
-                            key={i + 2}
-                            data-testid={`calc-image-${project.id}-${i + 2}`}
-                            src={src}
-                            alt={`${project.title} — afbeelding ${i + 3}`}
-                            className="w-full aspect-[4/3] object-cover"
-                          />
-                        ))}
-                      </div>
-                    )}
                   </div>
                 ) : (
                   <div className="flex flex-col gap-6">
