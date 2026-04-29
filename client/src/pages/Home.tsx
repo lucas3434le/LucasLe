@@ -52,8 +52,15 @@ export default function Home() {
                     {project.comingSoon ? (
                       <>
                         <div className="absolute inset-0 w-full h-full bg-[#1a1a1a]" />
-                        <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-6 bg-background/90" />
-                        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-6 bg-background/90" />
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-[calc(50%-14px)] bg-background/90" />
+                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-[calc(50%-14px)] bg-background/90" />
+                        <div className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-[calc(50%-28px)] bg-background/90" />
+                        <div className="absolute right-0 top-1/2 -translate-y-1/2 h-6 w-[calc(50%-28px)] bg-background/90" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center">
+                          <div className="w-0 h-0 border-y-[14px] border-y-transparent border-r-[18px] border-r-background/90" />
+                          <div className="w-3 h-5 bg-background/90" />
+                          <div className="w-0 h-0 border-y-[14px] border-y-transparent border-l-[18px] border-l-background/90" />
+                        </div>
                       </>
                     ) : (
                       project.image && (
